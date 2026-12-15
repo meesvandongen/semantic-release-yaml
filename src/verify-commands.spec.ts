@@ -14,7 +14,9 @@ function errorCodes(commands: Array<unknown>): Array<string> {
   try {
     verifyCommands(commands as Array<Command>);
   } catch (error) {
-    return [...(error as Iterable<{ code: string }>)].map(({ code }) => code);
+    return (error as { errors: Array<{ code: string }> }).errors.map(
+      ({ code }) => code
+    );
   }
   return [];
 }
@@ -98,7 +100,7 @@ describe("verifyCommands", () => {
     try {
       verifyCommands([{ ...valid, selector: "" }]);
     } catch (error) {
-      const [first] = [...(error as Iterable<any>)];
+      const [first] = (error as { errors: Array<any> }).errors;
       expect(first.semanticRelease).toBe(true);
       expect(first.code).toBe("selector");
       expect(first.message).toBe("Invalid `selector` option.");
