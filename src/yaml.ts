@@ -6,7 +6,7 @@ import { SemanticContext } from "./definitions/semantic-context.interface";
 import castArray from "lodash/castArray";
 import set from "lodash/set";
 import { yamlDiffPatch } from "yaml-diff-patch";
-import jsYaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import { resolvePaths } from "./resolve-paths";
 
 export const yaml = (
@@ -30,8 +30,9 @@ export const yaml = (
   );
 
   const yamlFileRaw = fs.readFileSync(pathToFile, "utf8");
-  const originalYamlFile = jsYaml.load(yamlFileRaw);
-  const changedYamlFile = jsYaml.load(yamlFileRaw);
+  const isEmpty = yamlFileRaw.trim() === "";
+  const originalYamlFile = isEmpty ? null : loadYaml(yamlFileRaw);
+  const changedYamlFile = isEmpty ? null : loadYaml(yamlFileRaw);
 
   if (typeof changedYamlFile !== "object" || changedYamlFile === null) {
     throw new Error(`The file ${pathToFile} is not a valid YAML file.`);
