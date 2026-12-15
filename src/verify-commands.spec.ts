@@ -14,7 +14,9 @@ function errorCodes(commands: Array<unknown>): Array<string> {
   try {
     verifyCommands(commands as Array<Command>);
   } catch (error) {
-    return [...(error as Iterable<{ code: string }>)].map(({ code }) => code);
+    return (error as { errors: Array<{ code: string }> }).errors.map(
+      ({ code }) => code
+    );
   }
   return [];
 }
