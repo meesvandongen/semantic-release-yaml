@@ -30,8 +30,9 @@ export const yaml = (
   );
 
   const yamlFileRaw = fs.readFileSync(pathToFile, "utf8");
-  const originalYamlFile = loadYaml(yamlFileRaw);
-  const changedYamlFile = loadYaml(yamlFileRaw);
+  const parsedYaml = yamlFileRaw.trim() === "" ? null : loadYaml(yamlFileRaw);
+  const originalYamlFile = parsedYaml;
+  const changedYamlFile = parsedYaml;
 
   if (typeof changedYamlFile !== "object" || changedYamlFile === null) {
     throw new Error(`The file ${pathToFile} is not a valid YAML file.`);
